@@ -9,6 +9,7 @@ import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRepo } from './load.mjs';
+import { zipDirectory } from './zip.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dist');
@@ -17,11 +18,16 @@ const { recipes, taxonomy, surfaces } = loadRepo(ROOT);
 rmSync(OUT, { recursive: true, force: true });
 cpSync(join(ROOT, 'site'), OUT, { recursive: true });
 
-/** Copies a recipe file to dist/assets/<recipe>/<path> and returns its public path. */
+/** Copies a recipe file to dist/assets/<recipe>/<path> and returns its public path. A folder is zipped. */
 const publish = (r, f) => {
   if (!f) return undefined;
-  const to = join('assets', r.id, f.path);
+  const to = join('assets', r.id, f.isFolder ? join(dirname(f.path), f.fileName) : f.path);
   mkdirSync(dirname(join(OUT, to)), { recursive: true });
+  if (f.isFolder) {
+    const zip = zipDirectory(f.absolutePath, f.path.split('/').pop());
+    writeFileSync(join(OUT, to), zip);
+    return { url: `/${to}`, fileName: f.fileName, bytes: zip.length };
+  }
   copyFileSync(f.absolutePath, join(OUT, to));
   return { url: `/${to}`, fileName: f.fileName, bytes: f.bytes };
 };

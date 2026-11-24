@@ -35,10 +35,13 @@ export function loadRepo(root = DEFAULT_ROOT) {
     .map((d) => ({ dir: join(root, 'recipes', d), r: y(join(root, 'recipes', d, 'recipe.yaml')) }));
   const brief = new Map(raw.map(({ r }) => [r.id, { id: r.id, title: r.title, summary: r.summary, type: t('recipe-types', r.type) }]));
 
-  const file = (dir, path) => {
+  const file = (dir, path, zipVersion) => {
     if (!path) return undefined;
     const abs = join(dir, path);
-    return { path, absolutePath: abs, bytes: statSync(abs).size, fileName: path.split('/').pop() };
+    const name = path.split('/').pop();
+    // A folder is zipped by the build, so its size is only known then.
+    if (statSync(abs).isDirectory()) return { path, absolutePath: abs, isFolder: true, fileName: `${name}-v${zipVersion}.zip` };
+    return { path, absolutePath: abs, bytes: statSync(abs).size, fileName: name };
   };
 
   const recipes = raw.map(({ dir, r }) => ({
@@ -57,7 +60,7 @@ export function loadRepo(root = DEFAULT_ROOT) {
     howToRun: text(join(dir, 'how-to-run.md')),
     payload: r.payload.kind === 'prompt'
       ? { ...r.payload, promptText: text(join(dir, r.payload.file)).replace(/\n$/, ''), variables: r.payload.variables ?? [] }
-      : { ...r.payload, file: file(dir, r.payload.file), previewText: r.payload.preview ? text(join(dir, r.payload.preview)).replace(/\n$/, '') : undefined },
+      : { ...r.payload, file: file(dir, r.payload.file, r.payload.version), previewText: r.payload.preview ? text(join(dir, r.payload.preview)).replace(/\n$/, '') : undefined },
     hero: r.hero ? { ...r.hero, file: file(dir, r.hero.file) } : undefined,
     gallery: (r.gallery ?? []).map((g) => ({ ...g, kind: t('media-types', g.kind), file: file(dir, g.file) })),
   }));

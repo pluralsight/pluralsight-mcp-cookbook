@@ -16,7 +16,7 @@ recipes/<id>/              one folder per recipe; <id> is the URL slug and never
   what-it-does.md          "What it does" section
   how-to-run.md            "How to run it" section
   prompt.md                prompt recipes: the exact text the Copy button copies
-  files/                   skill recipes: the download, plus PREVIEW.md shown before download
+  files/                   skill recipes: the download (a file, or a folder the build zips), plus a Markdown preview
   media/                   gallery and hero images
 taxonomy/                  controlled vocabularies; recipes store the `id`, sites show the `label`
 surfaces/                  where recipes publish; file names are the allowed `destinations`

@@ -31,10 +31,10 @@ lastVerified: 2026-11-16
 updated: 2026-11-24T12:00:00Z
 payload:
   kind: file
-  file: files/ps-roi-productivity-intake-v0.1.3.zip
-  version: 0.1.3
-  installCommand: unzip ps-roi-productivity-intake-v0.1.3.zip -d ~/.claude/skills/
-  preview: files/PREVIEW.md
+  file: files/ps-roi-productivity-intake   # a folder: the build zips it as ps-roi-productivity-intake-v0.1.0.zip
+  version: 0.1.0
+  installCommand: unzip ps-roi-productivity-intake-v0.1.0.zip -d ~/.claude/skills/
+  preview: files/ps-roi-productivity-intake/SKILL.md
 gallery:
   - kind: image
     file: media/roi-sample-report.png

@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../../schema/recipe.schema.json
 #
 # 1. Copy this folder to recipes/<your-id>/ and edit every file in it.
-# 2. Replace files/SKILL.md with your skill (or a .zip of it) and update `file`, `version` and `installCommand`.
+# 2. Replace files/SKILL.md with your skill and update `file`, `version` and `installCommand`.
+#    For a skill with several files, put the folder in files/ (for example files/my-skill/) and set `file` to the folder:
+#    the build zips it as <folder>-v<version>.zip, so write that name in `installCommand`.
 # 3. Values marked "taxonomy/..." must be an id from that file. Add a missing one there in the same PR.
 # 4. Run `npm run validate`. It lists anything left to fix.
 
@@ -28,7 +30,7 @@ lastVerified: 2026-11-24      # The day you installed and ran the skill end to e
 updated: 2026-11-24T00:00:00Z # Now, in UTC. Change it whenever readers would see something different.
 payload:
   kind: file
-  file: files/SKILL.md        # The download. Any archive, text or code file, 50 MB max. A .zip of the skill folder is typical.
+  file: files/SKILL.md        # The download: a file, or a folder the build zips. 50 MB max.
   version: 0.1.0              # Semantic version: MAJOR.MINOR.PATCH. Raise it when the file changes.
   installCommand: mkdir -p ~/.claude/skills/my-skill-id && cp SKILL.md ~/.claude/skills/my-skill-id/   # What the reader runs after downloading
   # preview: files/PREVIEW.md # Optional: Markdown shown before download (for a zip, copy its SKILL.md here)

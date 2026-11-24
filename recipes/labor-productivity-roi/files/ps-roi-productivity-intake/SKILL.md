@@ -143,7 +143,7 @@ When status is **directional**, say: "The team's work did get faster, but by les
 
 ## Input record
 
-Field by field in `references/input-record.md`. Worked examples are in `tests/fixtures/`.
+Field by field in `references/input-record.md`.
 
 ## Known limits of v0.1
 

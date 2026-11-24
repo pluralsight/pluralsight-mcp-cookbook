@@ -135,13 +135,14 @@ for (const [folder, r] of recipes) {
     need(r.payload.file, 'payload.file');
     need(r.payload.preview, 'payload.preview');
     const fp = join(dir, r.payload.file ?? '');
-    if (r.payload.file && existsSync(fp) && statSync(fp).size > MAX_FILE) err(where, `${r.payload.file} is over 50 MB`);
+    if (r.payload.file && existsSync(fp) && !statSync(fp).isDirectory() && statSync(fp).size > MAX_FILE) err(where, `${r.payload.file} is over 50 MB`);
   }
   need(r.hero?.file, 'hero.file');
   (r.gallery ?? []).forEach((g, i) => need(g.file, `gallery[${i}].file`));
 
   const walk = (d, base = '') => readdirSync(join(dir, d)).flatMap((f) => statSync(join(dir, d, f)).isDirectory() ? walk(join(d, f), `${base}${f}/`) : [`${base}${f}`]);
-  for (const f of walk('')) if (!used.has(f) && !f.endsWith('.DS_Store')) warn(where, `${f} isn't referenced by recipe.yaml`);
+  const payloadDir = r.payload?.file && existsSync(join(dir, r.payload.file)) && statSync(join(dir, r.payload.file)).isDirectory() ? `${r.payload.file}/` : null;
+  for (const f of walk('')) if (!used.has(f) && !(payloadDir && f.startsWith(payloadDir)) && !f.endsWith('.DS_Store')) warn(where, `${f} isn't referenced by recipe.yaml`);
 }
 
 for (const w of warnings) console.warn(`warn  ${w}`);

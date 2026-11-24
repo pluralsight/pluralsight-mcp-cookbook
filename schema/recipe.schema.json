@@ -204,7 +204,7 @@
               "const": "file"
             },
             "file": {
-              "description": "Download, served under this exact file name. Archive, text, code or markup, 50 MB max.",
+              "description": "The download: a file, or a folder that the build zips as <folder>-v<version>.zip (50 MB max).",
               "type": "string",
               "pattern": "^files/[A-Za-z0-9._-]+$"
             },
@@ -217,9 +217,9 @@
               "maxLength": 200
             },
             "preview": {
-              "description": "Markdown shown before download (e.g. SKILL.md).",
+              "description": "Markdown shown before download. For a folder download, point at its SKILL.md.",
               "type": "string",
-              "pattern": "^files/[A-Za-z0-9._-]+\\.md$"
+              "pattern": "^files/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.md$"
             },
             "sourceUrl": {
               "$ref": "#/$defs/https"
