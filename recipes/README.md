@@ -45,6 +45,5 @@ Closed taxonomy lists (type, level, access, media type) drive site behavior and 
 ```shell
 npm ci
 npm run validate          # errors fail, warnings print
-npm run build             # dist/recipes.json for every surface
-npm run build:kitchen     # MCP Kitchen recipes only
+npm run build             # the site and dist/recipes.json, in dist/
 ```
