@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/access-levels
+- id: read-only
+  label: Read-only
+- id: read-and-write
+  label: Read and write
+- id: write-to-one-destination
+  label: Write to one destination

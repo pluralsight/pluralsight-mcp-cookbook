@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: channel-gap-labs
+title: Add two labs to a channel to fill its biggest gap
+summary: Review what is in one of your channels, get two lab suggestions that fill the biggest gap, and add them once you say yes.
+type: prompt
+level: intermediate
+roles:
+  - people-manager
+  - learner
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-and-write
+    purpose: Reads the channel and adds the labs you approve
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:04.963Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - CHANNEL NAME
+gallery:
+  - kind: image
+    file: media/channel-gap-labs.png
+    alt: Screenshot of an AI assistant answering the "Add two labs to a channel to fill its biggest gap" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ.

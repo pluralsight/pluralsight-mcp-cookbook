@@ -1,13 +1,13 @@
 ---
 name: Bug report
-about: Something in this cookbook doesn't work — a broken example, skill, agent, or install step
+about: Something in this cookbook doesn't work — a broken recipe, skill, agent, or install step
 title: "[bug] "
 labels: bug
 ---
 
 ## What's wrong
 
-<!-- Which example, skill, agent, or doc? Link the file. -->
+<!-- Which recipe, skill, agent, or doc? Link the file. -->
 
 ## What you did
 

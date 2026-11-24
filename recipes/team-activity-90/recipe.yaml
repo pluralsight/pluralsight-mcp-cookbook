@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: team-activity-90
+title: See who on your team is most active, and on what
+summary: Find who on your team has been most active on Pluralsight in the last 90 days, and which topics they spent time on.
+type: prompt
+level: starter
+roles:
+  - leader
+  - people-manager
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads your team's activity
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:07.798Z
+payload:
+  kind: prompt
+  file: prompt.md

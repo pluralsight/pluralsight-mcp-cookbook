@@ -1,8 +1,8 @@
 # Pluralsight MCP Cookbook
 
-Prompts, skills, and agents for the **Pluralsight MCP Server** — connect your AI assistant to Pluralsight to search the learning library, build personalized learning plans, and get platform support without leaving your editor.
+Recipes, skills, and agents for the **Pluralsight MCP Server**. Connect your AI assistant to Pluralsight to search the learning library, build personalized learning plans, manage learning channels and team analytics, and get platform support without leaving your editor.
 
-The [Pluralsight MCP Server](https://mcp.pluralsight.com/mcp) exposes tools to search courses, labs, paths, and assessments; find specific tutorial clips; check your learning activity; search Help Center docs; and send feedback. This cookbook shows how to use them, from single prompts to full agent workflows.
+The [Pluralsight MCP Server](https://mcp.pluralsight.com/mcp) exposes tools to search courses, labs, paths, and assessments; find specific tutorial clips; check your learning activity; search Help Center docs; create and manage channels; and, for leaders, query team analytics. This cookbook shows how to use them, from copy-and-paste recipes to full agent workflows.
 
 ## Quick start
 
@@ -42,28 +42,42 @@ Find me an intermediate course on Terraform.
 | | |
 | --- | --- |
 | [`plugins/pluralsight/`](plugins/pluralsight/README.md) | The installable plugin: MCP server config, skills, and agents |
-| [`examples/01-getting-started/`](examples/01-getting-started/README.md) | Single-tool prompts — start here |
-| [`examples/02-intermediate/`](examples/02-intermediate/README.md) | Multi-tool prompts and patterns |
-| [`examples/03-advanced/`](examples/03-advanced/README.md) | Skill- and agent-driven workflows |
+| [`recipes/`](recipes/README.md) | Copy-and-run recipes (prompts and one skill), tagged by level, role, AI app, and connector, and the site that lists them |
 | [`docs/`](docs/installation.md) | Installation and contributor guides |
 
 ## MCP server tools
 
+Read-only tools:
+
 | Tool | What it does |
 | --- | --- |
 | `search_pluralsight_library` | Find courses, labs, learning paths, Skill IQ assessments, and practice exams, with level and sort filters |
-| `query_pluralsight_content_index` | Semantic search over course clips and tutorial content |
+| `query_pluralsight_clip_index` | Semantic search over video clips, with a short summary of each clip when one exists |
 | `query_pluralsight_help_center_index` | Search official Help Center articles (account, billing, platform) |
 | `get_user_content_activity` | Fetch your last 3 interactions across all Pluralsight content types |
+| `list_channels` | List your learning channels (learning paths) with their ids and your role in each |
+| `get_channel_details` | Get one channel's ordered content list, including titles and content types |
+| `analytics_explore` | Leaders: discover which team analytics queries exist and which filters and fields each supports |
+| `analytics_execute` | Leaders: run a team analytics query and get the rows back (capped at 200) |
+
+Tools that write:
+
+| Tool | What it does |
+| --- | --- |
+| `create_channel` | Create a learning path (channel) from content ids returned by search; leaders can turn on analytics |
+| `update_channel` | Change a channel's title or description, add content to the end of it, or (leaders) turn on analytics |
+| `assign_team_to_channel` | Leaders: give your team viewer access to a channel and email them instructions |
 | `submit_user_feedback` | Send structured feedback about the MCP server to Pluralsight |
+
+Leader tools return an error for people who don't manage a team. 
 
 ## Contributing
 
-We welcome new examples, skills, and agents — see [CONTRIBUTING.md](CONTRIBUTING.md). Skills follow the open [Agent Skills specification](https://agentskills.io/specification.md); [`learning-plan`](plugins/pluralsight/skills/learning-plan/SKILL.md) is the reference implementation.
+We welcome new recipes, skills, and agents — see [CONTRIBUTING.md](CONTRIBUTING.md). Skills follow the open [Agent Skills specification](https://agentskills.io/specification.md); [`learning-plan`](plugins/pluralsight/skills/learning-plan/SKILL.md) is the reference implementation.
 
 ## Feedback
 
-The fastest way to reach the team building the MCP server is through the server itself: ask your assistant to *"send feedback about the Pluralsight MCP server"* ([example](examples/01-getting-started/send-feedback.md)). For issues with this cookbook, open a GitHub issue.
+The fastest way to reach the team building the MCP server is through the server itself: ask your assistant to *"send feedback about the Pluralsight MCP server"*. For issues with this cookbook, open a GitHub issue.
 
 ## License
 

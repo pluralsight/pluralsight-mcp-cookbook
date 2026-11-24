@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pluralsight.com/schemas/mcp-recipes/surface.schema.json",
+  "title": "Surface",
+  "description": "surfaces/<id>.yaml: a site or in-app page that publishes recipes. The file names are the allowed values of recipe `destinations` and `featured` keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "label",
+    "status",
+    "audience",
+    "intent"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "label": {
+      "description": "Display name of the surface.",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "live",
+        "planned",
+        "retired"
+      ]
+    },
+    "audience": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "intent": {
+      "description": "What this surface is for. For planned surfaces, what it's expected to do, so the data can be shaped for it ahead of time.",
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filters": {
+          "description": "Taxonomy files used as filter groups, in display order. 'featured' is the Featured group.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "settings": {
+      "description": "Surface-wide content.",
+      "type": "object",
+      "properties": {
+        "setupGuideUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "testPrompt": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "testPromptNote": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

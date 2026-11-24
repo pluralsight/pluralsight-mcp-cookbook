@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/roles
+- id: learner
+  label: Learner
+- id: people-manager
+  label: People manager
+- id: leader
+  label: Leader

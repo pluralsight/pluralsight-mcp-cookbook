@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: stuck-clips
+title: Get three short clips for the problem you are stuck on
+summary: Paste an error or describe a problem. Get three short Pluralsight clips, with the one to watch first and why.
+type: prompt
+level: starter
+roles:
+  - learner
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Searches the Pluralsight clip index
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:01.691Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - ERROR OR PROBLEM
+gallery:
+  - kind: image
+    file: media/stuck-clips.png
+    alt: Screenshot of an AI assistant answering the "Get three short clips for the problem you are stuck on" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ.

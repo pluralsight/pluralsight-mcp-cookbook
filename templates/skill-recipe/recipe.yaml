@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+#
+# 1. Copy this folder to recipes/<your-id>/ and edit every file in it.
+# 2. Replace files/SKILL.md with your skill (or a .zip of it) and update `file`, `version` and `installCommand`.
+# 3. Values marked "taxonomy/..." must be an id from that file. Add a missing one there in the same PR.
+# 4. Run `npm run validate`. It lists anything left to fix.
+
+id: my-skill-id               # Must equal the folder name. Lowercase words joined by hyphens. Never change it later: it is the recipe's URL.
+title: REPLACE ME - short title that says what the skill does           # 80 characters max
+summary: REPLACE ME - one or two sentences for the recipe card and search results.   # 160 characters max
+type: skill                   # taxonomy/recipe-types.yaml: skill | slash-command | plugin | mcp-config
+level: intermediate           # taxonomy/levels.yaml: starter | intermediate | advanced
+roles:                        # taxonomy/roles.yaml, 1 to 3: learner | people-manager | leader
+  - learner
+aiApplications:               # taxonomy/ai-applications.yaml. Where it runs.
+  - claude-code
+models:
+  recommended:                # taxonomy/ai-models.yaml
+    - claude-opus
+connectors:                   # Every tool the skill needs, in the order to show them
+  - id: pluralsight-ai-mcp    # taxonomy/connectors.yaml
+    access: read-only         # taxonomy/access-levels.yaml
+    purpose: REPLACE ME - what this tool is used for in this recipe     # 120 characters max
+    required: true            # false if the skill still works without it
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-24      # The day you installed and ran the skill end to end. Be honest: readers rely on it.
+updated: 2026-11-24T00:00:00Z # Now, in UTC. Change it whenever readers would see something different.
+payload:
+  kind: file
+  file: files/SKILL.md        # The download. Any archive, text or code file, 50 MB max. A .zip of the skill folder is typical.
+  version: 0.1.0              # Semantic version: MAJOR.MINOR.PATCH. Raise it when the file changes.
+  installCommand: mkdir -p ~/.claude/skills/my-skill-id && cp SKILL.md ~/.claude/skills/my-skill-id/   # What the reader runs after downloading
+  # preview: files/PREVIEW.md # Optional: Markdown shown before download (for a zip, copy its SKILL.md here)
+
+# Optional: a screenshot or sample output. Put the image in media/ first.
+# Use no real names, emails, customer data or private repositories.
+# gallery:
+#   - kind: image
+#     file: media/example.png
+#     alt: Describe what the screenshot shows
+#     caption: Sample output from synthetic data.

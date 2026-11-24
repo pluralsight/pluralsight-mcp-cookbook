@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/recipe-types
+- id: prompt
+  label: Prompt
+  action: copy
+  payload: prompt
+- id: skill
+  label: Skill
+  action: download
+  payload: file
+- id: slash-command
+  label: Slash command
+  action: download
+  payload: file
+- id: plugin
+  label: Plugin
+  action: download
+  payload: file
+- id: mcp-config
+  label: MCP config
+  action: download
+  payload: file

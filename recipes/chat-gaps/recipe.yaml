@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: chat-gaps
+title: Find your shakiest concepts from the chat you just had
+summary: Ask your assistant which two or three concepts you are shakiest on, based on this conversation, and get a Pluralsight clip or course for each.
+type: prompt
+level: starter
+roles:
+  - learner
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Finds clips and courses for each concept
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:04.210Z
+payload:
+  kind: prompt
+  file: prompt.md
+gallery:
+  - kind: image
+    file: media/chat-gaps.png
+    alt: Screenshot of an AI assistant answering the "Find your shakiest concepts from the chat you just had" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ. Earlier chat is a sample.

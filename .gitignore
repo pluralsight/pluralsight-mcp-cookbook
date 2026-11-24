@@ -16,3 +16,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Recipe tooling
+node_modules/
+dist/

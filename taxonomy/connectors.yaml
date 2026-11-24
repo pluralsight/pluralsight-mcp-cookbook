@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/connectors
+- id: pluralsight-ai-mcp
+  label: Pluralsight AI MCP
+  shortLabel: Pluralsight
+  summary: Expert content, clips, labs and skill analytics
+- id: github-mcp
+  label: GitHub MCP
+  shortLabel: GitHub
+  summary: Pull requests, deployments and commit history
+- id: jira-mcp
+  label: Jira MCP
+  shortLabel: Jira
+  summary: Tickets, incidents and work status
+- id: gitlab-mcp
+  label: GitLab MCP
+  shortLabel: GitLab
+  summary: Merge requests, pipelines and commit history
+- id: salesforce-mcp
+  label: Salesforce MCP
+  shortLabel: Salesforce
+  summary: Accounts, opportunities and activity by user

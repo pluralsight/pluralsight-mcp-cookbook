@@ -1,0 +1,1 @@
+Here's the README for a project I'm joining: [README]. What should I learn first to contribute? Keep it to five items from Pluralsight. Only recommend content returned by the Pluralsight tools, and link every item.

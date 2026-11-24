@@ -1,0 +1,1 @@
+Help me understand my team's Pluralsight usage over the last 30 days. What are people spending time on (courses, labs, sandboxes, Skill IQs), which topics come up most, and how does that compare to the 30 days before?

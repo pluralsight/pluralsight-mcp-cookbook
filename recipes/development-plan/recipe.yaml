@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: development-plan
+title: Prepare a development plan for one person
+summary: Pull what someone learned in the last 9 months and which Skill IQs they passed, then get Pluralsight content that supports their goals.
+type: prompt
+level: intermediate
+roles:
+  - people-manager
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads learning history and Skill IQ results
+    required: true
+  - id: jira-mcp
+    access: read-only
+    purpose: "Optional: recent Jira work, for context on goals"
+    required: false
+  - id: github-mcp
+    access: read-only
+    purpose: "Optional: recent GitHub work, for context on goals"
+    required: false
+  - id: gitlab-mcp
+    access: read-only
+    purpose: "Optional: recent GitLab work, for context on goals"
+    required: false
+  - id: salesforce-mcp
+    access: read-only
+    purpose: "Optional: recent Salesforce work, for context on goals"
+    required: false
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:09.042Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - NAME OR EMAIL
+    - YOUR GOALS

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: learning-history-next
+title: Pick your next two things from your learning history
+summary: See what you have been learning on Pluralsight lately and get the next two things that build on it.
+type: prompt
+level: starter
+roles:
+  - learner
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads your learning history and finds next items
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:02.894Z
+payload:
+  kind: prompt
+  file: prompt.md
+gallery:
+  - kind: image
+    file: media/learning-history-next.png
+    alt: Screenshot of an AI assistant answering the "Pick your next two things from your learning history" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ.

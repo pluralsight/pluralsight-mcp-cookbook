@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: ai-learning-vs-practice
+title: Compare AI course progress with Prompt Sandbox practice
+summary: Check whether the people taking your AI courses are also practicing in Prompt Sandbox, or whether they are two different groups.
+type: prompt
+level: intermediate
+roles:
+  - leader
+  - people-manager
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads course progress and Prompt Sandbox usage
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:07.072Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - AI PATH OR CHANNEL

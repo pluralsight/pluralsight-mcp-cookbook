@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: code-skill-gaps
+title: Learn what your recent pull requests lean on
+summary: Review your last five merged pull requests, spot the skills you are newest to, and get Pluralsight content for each, labs first.
+type: prompt
+level: intermediate
+roles:
+  - learner
+aiApplications:
+  - claude
+  - claude-code
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Finds labs and courses for each skill
+    required: true
+  - id: github-mcp
+    access: read-only
+    purpose: Reads your merged pull requests (not needed in Claude Code)
+    required: false
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:03.568Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - REPO
+gallery:
+  - kind: image
+    file: media/code-skill-gaps.png
+    alt: Screenshot of an AI assistant answering the "Learn what your recent pull requests lean on" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ.

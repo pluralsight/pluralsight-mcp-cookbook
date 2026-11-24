@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: labor-productivity-roi
+title: Measure the time your team's learning saved
+summary: Work out the hours a team's Pluralsight learning saved from their own Jira or GitHub work, and what that's worth against what it cost.
+type: skill
+level: advanced
+roles:
+  - leader
+aiApplications:
+  - claude-code
+models:
+  recommended:
+    - claude-opus
+  note: Best for long interviews that pull from several tools. Any model gives the same numbers, because a script does the math.
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Learning time and engaged users for the team and the plan
+    required: true
+  - id: jira-mcp
+    access: read-only
+    purpose: Completed stories or tickets with dates, if the team works in Jira
+    required: false
+  - id: github-mcp
+    access: read-only
+    purpose: Merged pull requests with dates, if the team works in GitHub
+    required: false
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-24T12:00:00Z
+payload:
+  kind: file
+  file: files/ps-roi-productivity-intake-v0.1.3.zip
+  version: 0.1.3
+  installCommand: unzip ps-roi-productivity-intake-v0.1.3.zip -d ~/.claude/skills/
+  preview: files/PREVIEW.md
+gallery:
+  - kind: image
+    file: media/roi-sample-report.png
+    alt: "Sample report: $98,571 capacity value, 198.5% ROI marked grade A and directional, a P10 to P90 range, and ROI under three pricing bases"
+    caption: Sample report from synthetic test data

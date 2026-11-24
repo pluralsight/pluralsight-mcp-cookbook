@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+#
+# 1. Copy this folder to recipes/<your-id>/ and edit every file in it.
+# 2. Values marked "taxonomy/..." must be an id from that file. Add a missing one there in the same PR.
+# 3. Run `npm run validate`. It lists anything left to fix.
+
+id: my-recipe-id              # Must equal the folder name. Lowercase words joined by hyphens. Never change it later: it is the recipe's URL.
+title: REPLACE ME - short title that says what you get                  # 80 characters max
+summary: REPLACE ME - one or two sentences for the recipe card and search results.   # 160 characters max
+type: prompt                  # taxonomy/recipe-types.yaml
+level: starter                # taxonomy/levels.yaml: starter | intermediate | advanced
+roles:                        # taxonomy/roles.yaml, 1 to 3: learner | people-manager | leader
+  - learner
+aiApplications:               # taxonomy/ai-applications.yaml. Where it runs.
+  - claude
+models:
+  recommended:                # taxonomy/ai-models.yaml
+    - claude-opus
+connectors:                   # Every tool the prompt needs, in the order to show them
+  - id: pluralsight-ai-mcp    # taxonomy/connectors.yaml
+    access: read-only         # taxonomy/access-levels.yaml
+    purpose: REPLACE ME - what this tool is used for in this recipe     # 120 characters max
+    required: true            # false if the recipe still works without it
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-24      # The day you ran the prompt end to end. Be honest: readers rely on it.
+updated: 2026-11-24T00:00:00Z # Now, in UTC. Change it whenever readers would see something different.
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:                  # Each one must appear in prompt.md as [NAME]. Delete this list if there are none.
+    - TOPIC
+
+# Optional: a screenshot of a real run. Put the image in media/ first.
+# Use no real names, emails, customer data or private repositories.
+# gallery:
+#   - kind: image
+#     file: media/example.png
+#     alt: Describe what the screenshot shows
+#     caption: Real output from a test run. Your results will differ.

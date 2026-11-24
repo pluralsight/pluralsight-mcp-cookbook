@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pluralsight.com/schemas/mcp-recipes/recipe.schema.json",
+  "title": "Recipe",
+  "description": "recipes/<id>/recipe.yaml. Values that point at taxonomy/*.yaml or other recipes are checked by scripts/validate.mjs, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "type",
+    "level",
+    "roles",
+    "aiApplications",
+    "models",
+    "destinations",
+    "lastVerified",
+    "updated",
+    "payload"
+  ],
+  "properties": {
+    "id": {
+      "description": "URL slug. Must equal the folder name. Never change it after publishing: shared links and analytics use it.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "summary": {
+      "description": "Card text and meta description.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "type": {
+      "description": "taxonomy/recipe-types.yaml id. Must agree with payload.kind.",
+      "$ref": "#/$defs/ref"
+    },
+    "level": {
+      "description": "taxonomy/levels.yaml id.",
+      "$ref": "#/$defs/ref"
+    },
+    "roles": {
+      "description": "taxonomy/roles.yaml ids.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "aiApplications": {
+      "description": "taxonomy/ai-applications.yaml ids. Where it runs, not which model.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommended"
+      ],
+      "properties": {
+        "recommended": {
+          "description": "taxonomy/ai-models.yaml ids.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "connectors": {
+      "description": "Display order. Each entry is this connector, in this recipe, with this access.",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "access",
+          "purpose",
+          "required"
+        ],
+        "properties": {
+          "id": {
+            "description": "taxonomy/connectors.yaml id.",
+            "$ref": "#/$defs/ref"
+          },
+          "access": {
+            "description": "taxonomy/access-levels.yaml id.",
+            "$ref": "#/$defs/ref"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "destinations": {
+      "description": "surfaces/*.yaml ids this recipe is published to.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "featured": {
+      "description": "Surface id -> order (lower shows first). The surface must also be in destinations.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/ref"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 99
+      }
+    },
+    "related": {
+      "description": "Other recipe ids.",
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "lastVerified": {
+      "description": "Last date someone ran it end to end.",
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "description": "Drives 'Last updated' sorting. Bump it when you change what a reader sees. CI warns if recipe files change without it.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "title": "Prompt payload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "file"
+          ],
+          "properties": {
+            "kind": {
+              "const": "prompt"
+            },
+            "file": {
+              "description": "Prompt text, copied verbatim. Max 20,000 characters.",
+              "const": "prompt.md"
+            },
+            "variables": {
+              "description": "Each must appear in the prompt as [NAME].",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9 _]+$"
+              }
+            }
+          }
+        },
+        {
+          "title": "File payload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "file",
+            "version"
+          ],
+          "properties": {
+            "kind": {
+              "const": "file"
+            },
+            "file": {
+              "description": "Download, served under this exact file name. Archive, text, code or markup, 50 MB max.",
+              "type": "string",
+              "pattern": "^files/[A-Za-z0-9._-]+$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            },
+            "installCommand": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "preview": {
+              "description": "Markdown shown before download (e.g. SKILL.md).",
+              "type": "string",
+              "pattern": "^files/[A-Za-z0-9._-]+\\.md$"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/https"
+            }
+          }
+        }
+      ]
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "alt"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/mediaPath"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "gallery": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "alt"
+        ],
+        "properties": {
+          "kind": {
+            "description": "taxonomy/media-types.yaml id.",
+            "enum": [
+              "image",
+              "video",
+              "embed"
+            ]
+          },
+          "file": {
+            "$ref": "#/$defs/mediaPath"
+          },
+          "embedUrl": {
+            "type": "string",
+            "pattern": "^https://((www\\.)?youtube\\.com|youtu\\.be|([a-z0-9-]+\\.)?wistia\\.(com|net)|(www\\.)?loom\\.com)/"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "embed"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "embedUrl"
+          ],
+          "not": {
+            "required": [
+              "file"
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "file"
+          ],
+          "not": {
+            "required": [
+              "embedUrl"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([-_][a-z0-9]+)*$"
+    },
+    "https": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "mediaPath": {
+      "type": "string",
+      "pattern": "^media/[A-Za-z0-9._-]+\\.(png|jpe?g|gif|webp|svg|mp4|webm)$"
+    }
+  }
+}
