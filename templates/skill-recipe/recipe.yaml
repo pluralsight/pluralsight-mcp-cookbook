@@ -33,7 +33,7 @@ payload:
   file: files/SKILL.md        # The download: a file, or a folder the build zips. 50 MB max.
   version: 0.1.0              # Semantic version: MAJOR.MINOR.PATCH. Raise it when the file changes.
   installCommand: mkdir -p ~/.claude/skills/my-skill-id && cp SKILL.md ~/.claude/skills/my-skill-id/   # What the reader runs after downloading
-  # preview: files/PREVIEW.md # Optional: Markdown shown before download (for a zip, copy its SKILL.md here)
+  # preview: files/SKILL.md   # Optional: Markdown shown before download. For a folder download, point at its SKILL.md
 
 # Optional: a screenshot or sample output. Put the image in media/ first.
 # Use no real names, emails, customer data or private repositories.
