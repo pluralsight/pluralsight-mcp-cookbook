@@ -71,6 +71,22 @@ Tools that write:
 
 Leader tools return an error for people who don't manage a team. 
 
+## Preview the recipes site
+
+To see the recipes site on your machine, you need [Node.js](https://nodejs.org) 20 or later and Python 3.
+
+```shell
+npm ci
+npm run build
+python3 -m http.server 8000 -d dist
+```
+
+Then open <http://localhost:8000>. Stop the server with `Ctrl+C`.
+
+- Serve it as above. Opening `dist/index.html` straight from your files won't work, because the page loads its recipes over HTTP.
+- After you change a recipe or the site, stop the server, run `npm run build` again, and restart it. The build recreates `dist/`.
+- `npm run validate` checks everything (recipes, code and the build) without starting a server.
+
 ## Contributing
 
 We welcome new recipes, skills, and agents — see [CONTRIBUTING.md](CONTRIBUTING.md). Skills follow the open [Agent Skills specification](https://agentskills.io/specification.md); [`learning-plan`](plugins/pluralsight/skills/learning-plan/SKILL.md) is the reference implementation.
