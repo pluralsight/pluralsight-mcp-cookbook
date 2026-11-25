@@ -175,6 +175,8 @@ summary:focus-visible {
     font-size: var(--text-sm); font-weight: var(--weight-bold);
     color: var(--color-ink); line-height: 20px;
   }
+  a.brand__by { text-decoration: none; }
+  a.brand__by:hover { color: var(--color-brand); }
   .brand__by svg { display: block; }
   .nav { display: flex; gap: var(--space-6); flex-grow: 1; flex-wrap: wrap; }
   .nav__link { color: var(--color-ink); text-decoration: none; font-weight: var(--weight-bold); }
@@ -183,6 +185,8 @@ summary:focus-visible {
     color: var(--color-brand);
     text-decoration: underline; text-underline-offset: 6px;
   }
+  .github-link { display: flex; align-items: center; color: var(--color-ink); }
+  .github-link:hover { color: var(--color-brand); }
 .site-footer { border-top: 1px solid var(--color-border); background: var(--color-surface-alt); }
   .site-footer__inner {
     max-width: var(--container-max);
