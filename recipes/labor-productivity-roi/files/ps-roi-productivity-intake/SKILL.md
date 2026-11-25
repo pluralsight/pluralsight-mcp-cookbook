@@ -1,11 +1,11 @@
 ---
 name: ps-roi-productivity-intake
-description: Companion to build-ps-roi-report-skill. Interviews a Pluralsight customer, fills one fixed input record for the labor productivity ROI model, runs the deterministic calculation script, and writes the report from its output. Use only when someone explicitly asks for the ROI productivity intake or this skill by name. For general requests to build an ROI report, build-ps-roi-report-skill applies.
+description: Interviews a Pluralsight customer, fills one fixed input record for the labor productivity ROI model, runs the deterministic calculation script, and writes the report from its output. Use only when someone explicitly asks for the ROI productivity intake or this skill by name.
 ---
 
 # ROI productivity intake
 
-A companion to `build-ps-roi-report-skill` (called "the original builder" below), built around one change: **the method is fixed, and the math runs in code.** The original builder writes a custom skill for each customer, so each customer gets their own method. This one fills a fixed input record, hands it to `scripts/productivity.py`, and writes the report from what the script returns. The same record gives the same answer on any machine, with any model in front of it.
+**The method is fixed, and the math runs in code.** Every customer gets the same method: they choose the inputs, never the formula. This skill fills a fixed input record, hands it to `scripts/productivity.py`, and writes the report from what the script returns. The same record gives the same answer on any machine, with any model in front of it.
 
 What it computes:
 
@@ -21,19 +21,19 @@ Hours saved is the hard part, and most of this interview is about getting the in
 
 1. **You never do the arithmetic.** Not hours per unit, not ROI, not a prorated price, not a "quick estimate" while waiting. Every number in the report comes from the script's output. If the script fails, say what failed and fix the input. Don't compute around it.
 2. **The method doesn't change per customer.** The customer chooses inputs: which work, which people, which window, which comparison. They don't choose the formula. If they want something the method doesn't cover, say so and record it as feedback. Don't improvise a variant.
-3. **Every figure carries its source.** Pluralsight-measured, connected tool, or customer-supplied. (Kept from the original.)
-4. **No invented numbers, and "no data" is an answer.** If a query returns nothing, the report says so plainly. (Kept from the original.)
+3. **Every figure carries its source.** Pluralsight-measured, connected tool, or customer-supplied.
+4. **No invented numbers, and "no data" is an answer.** If a query returns nothing, the report says so plainly.
 5. **Effort, not elapsed time.** Cycle time, lead time and time to resolve are calendar time. A pull request open for three days might be four hours of work. Never multiply elapsed time by a labor rate.
 6. **Hours saved is measured against a comparison, not against zero.** The comparison sets a grade (A, B or C), and the grade goes next to the number every time it appears.
 7. **Hours saved is capacity, not cash.** Call the return "capacity value." Nobody's salary went away.
 8. **ROI is always present.** When the result is directional or an estimate, show the ROI with its label and show the break-even line: how many hours saved it would take to pay back.
 9. **The headline covers the group that learned.** Price is allocated to the group. The full contract cost for the window appears once, as a usage line.
-10. **Protect the people in the data.** Reports describe groups, not individuals. Never put learner names, emails or user IDs in a report, an input record or a units file. For a group of about ten or fewer, warn that counts can point to specific people. (Kept from the original.)
+10. **Protect the people in the data.** Reports describe groups, not individuals. Never put learner names, emails or user IDs in a report, an input record or a units file. For a group of about ten or fewer, warn that counts can point to specific people.
 11. **Reports are not Pluralsight-branded.** Use the customer's brand guidance if they have any. Otherwise use a plain, clean style with no Pluralsight colors, logo or footer.
 
 ## Workflow
 
-One question per message, as in the original. See Voice at the end.
+One question per message. See Voice at the end.
 
 ### Step 0: Introduce it
 
@@ -50,7 +50,7 @@ A short overview, then straight into Step 1. Something like:
 
 ### Step 1: Discover what's available
 
-Same as the original. Find the Pluralsight analytics tools by purpose (`analytics_explore` to list, `analytics_execute` to run, names may carry a prefix). Treat the listing as the source of truth, and pull details only for queries you're considering. Expect the team-selection prompt from the first run call, treat it as a question for the customer, and never add teams together. If analytics are unavailable, say so and stop.
+Find the Pluralsight analytics tools by purpose (`analytics_explore` to list, `analytics_execute` to run, names may carry a prefix). Treat the listing as the source of truth, and pull details only for queries you're considering. Expect the team-selection prompt from the first run call, treat it as a question for the customer, and never add teams together. If analytics are unavailable, say so and stop.
 
 Check which other sources are actually connected: source control, issue trackers, ITSM tools, HRIS or spreadsheets. Never offer a source that isn't connected.
 
@@ -61,14 +61,14 @@ Check which other sources are actually connected: source control, issue trackers
 Ask what kind of work the learning was meant to help with. Then propose one **work unit** from a connected system: a Jira story, a merged pull request, a resolved ServiceNow ticket, a change. One kind of unit per run.
 
 - **Hold size constant.** Ask how the customer sizes this work (story points, severity, priority, PR size) and pick one band. A shift toward smaller work otherwise looks like productivity.
-- **Pin the learners first.** Settle the Pluralsight team. Then narrow the outside source to that team's own work with one concrete question about the tool: "Which Jira board does this team work in?" Look it up first and recommend the likely match. (Kept from the original.)
-- **Line the work up with the learning.** Check what the group learned and confirm the unit is plausibly connected to it. If it isn't, say so. (Kept from the original.)
+- **Pin the learners first.** Settle the Pluralsight team. Then narrow the outside source to that team's own work with one concrete question about the tool: "Which Jira board does this team work in?" Look it up first and recommend the likely match.
+- **Line the work up with the learning.** Check what the group learned and confirm the unit is plausibly connected to it. If it isn't, say so.
 
 Record the headcount of the group doing the work. Pluralsight's learner summary is a first guess. Confirm it with the customer, because seats, learners and the people doing the work aren't always the same.
 
 ### Step 3: Validate and extract the units
 
-Run the original builder's validation checks on the outside source before anything else: a trial query that returns real dates and fields, sampling spread evenly across the period when per-item lookups are expensive, completed items only (closed-without-completing counted separately), trivial or automated items counted and reported in one line, a look-back before the period starts, one retry on a connection reset, and a narrower scope on repeated failures. Never skip a measure silently.
+Run these validation checks on the outside source before anything else: a trial query that returns real dates and fields, sampling spread evenly across the period when per-item lookups are expensive, completed items only (closed-without-completing counted separately), trivial or automated items counted and reported in one line, a look-back before the period starts, one retry on a connection reset, and a narrower scope on repeated failures. Never skip a measure silently.
 
 Then extract one row per completed unit into `units.csv`:
 
@@ -92,7 +92,7 @@ This decides what the result can claim. Explain it in plain words and recommend 
 | B | No comparison team, but at least 8 periods of the learning team's own history before the learning started | A change against the team's own trend |
 | C | Neither. The customer estimates hours saved per unit (low, likely, high), how confident they are, and what share belongs to the learning | An estimate, not a measurement |
 
-For grade A, apply the original's size rule: if one group is more than about twice the size of the other, narrow the larger one or state the mismatch.
+For grade A, apply the size rule: if one group is more than about twice the size of the other, narrow the larger one or state the mismatch.
 
 **The AI-tools trap.** If the learning was about AI tools (AI Ready, AI Academy, Copilot), ask when the team got the tools. If the tools and the training arrived together, a before-and-after can't separate them. A grade A comparison here needs a team that has the tools but didn't take the training. If there isn't one, say so and drop to B or C with that caveat.
 
@@ -156,4 +156,4 @@ Record anything else that breaks in `outputs/roi-runs/FEEDBACK.md`, with the run
 
 ## Voice
 
-Kept from the original. Be the helpful colleague who knows this territory and is on the customer's side. One answer per message, a single question at the end. Recommend when they're unsure, and say why. Be straight and kind about bad news, in the same breath as a way forward. Keep it plain and short, and avoid jargon like "MCP," "schema," "cohort" or "counterfactual" unless they use it first. Say "a team that didn't take the training," not "a control group."
+Be the helpful colleague who knows this territory and is on the customer's side. One answer per message, a single question at the end. Recommend when they're unsure, and say why. Be straight and kind about bad news, in the same breath as a way forward. Keep it plain and short, and avoid jargon like "MCP," "schema," "cohort" or "counterfactual" unless they use it first. Say "a team that didn't take the training," not "a control group."

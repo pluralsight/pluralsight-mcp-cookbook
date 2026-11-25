@@ -1,15 +1,16 @@
 # ps-roi-productivity-intake: release notes
 
-Companion to `build-ps-roi-report-skill`.
-
 ## v0.1.0 (2026-11-24)
 
 First release.
 
 ### What it does
-- Interviews the customer, fills one fixed input record, and runs `scripts/productivity.py`, instead of generating a custom SKILL.md for each customer
+- Interviews the customer, fills one fixed input record, and runs `scripts/productivity.py`
 - Same method for every customer. Customers choose the inputs, never the formula
 - Writes the report from the script's output only. The model does no arithmetic
+- ROI is always shown, with break-even, even when the result is directional
+- The headline is scoped to the group that learned. The full contract cost is shown once as a usage line
+- Reports are not Pluralsight-branded
 - Learning time goes in as seconds, exactly as Pluralsight reports it (`totalTimeSummary`, `totalTime`). The script converts it to hours and refuses Pluralsight learning time given in hours
 
 ### The calculation
@@ -36,11 +37,6 @@ First release.
 - Asks for effort, with share of time as a range
 - Scopes the outside source to the same people and period as the learning, applies a roughly 2× size rule between groups, and validates the outside data before using it
 - Never puts learner names, emails or user IDs in a report
-
-### Differences from build-ps-roi-report-skill
-- ROI is always shown, with break-even, even when the result is directional
-- The headline is scoped to the group that learned. The full contract cost is shown once as a usage line
-- Reports are not Pluralsight-branded
 
 ### Known limitations
 - Empty analytics results (0 rows, no team prompt) can't be told apart: no team, no activity, or no plan
