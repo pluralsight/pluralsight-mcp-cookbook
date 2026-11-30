@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/media-types
+- id: image
+  label: Image
+- id: video
+  label: Uploaded video
+- id: embed
+  label: Embedded video
+  allowedHosts:
+    - youtube.com
+    - youtu.be
+    - wistia.com
+    - wistia.net
+    - loom.com

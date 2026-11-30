@@ -1,0 +1,1 @@
+Build a four-week Pluralsight learning path on [TOPIC] for my team, beginner to intermediate, mostly labs and short courses. Show me the list first. Once I approve, create it and assign it to my team without emailing them yet. Only recommend content returned by the Pluralsight tools, and link every item.

@@ -1,0 +1,1 @@
+Look at my last five merged pull requests in [REPO]. Which skills do they lean on that I'm newest to? Find Pluralsight content for each, starting with a lab if there is one. Only recommend content returned by the Pluralsight tools, and link every item.

@@ -31,36 +31,18 @@ The fully-qualified name of an MCP tool depends on **how the server was configur
 | Plugin install (the normal case) | `mcp__plugin_pluralsight_pluralsight__` |
 | Manual `.mcp.json` server named `pluralsight` | `mcp__pluralsight__` |
 
-The five available tool names to append to either prefix:
+The available tool names to append to either prefix (the leader and write tools only work for people with the right access):
 
 - `inferences___search_pluralsight_library`
 - `inferences___query_pluralsight_content_index`
+- `inferences___query_pluralsight_clip_index`
 - `inferences___query_pluralsight_help_center_index`
 - `inferences___get_user_content_activity`
+- `inferences___list_channels`
+- `inferences___get_channel_details`
+- `inferences___analytics_explore`
+- `inferences___analytics_execute`
+- `inferences___create_channel`
+- `inferences___update_channel`
+- `inferences___assign_team_to_channel`
 - `inferences___submit_user_feedback`
-
-Restrict `tools` to what the agent needs — see [learning-advisor.md](../plugins/pluralsight/agents/learning-advisor.md) for a working example. If you omit the `tools` field entirely, the agent inherits all tools (including every MCP tool), which also works but loses the restriction.
-
-## Guidelines
-
-- **Write the description for the delegator.** The main assistant reads it to decide when to hand work off — include example requests ("use for requests like ...").
-- **Demand grounded output**: instruct the agent to only cite content returned by tools, never invented titles.
-- **Define the report format** so results are usable without re-reading the agent's process.
-
-## Test
-
-```shell
-claude --plugin-dir ./plugins/pluralsight
-```
-
-- Check the agent appears in `/context` under Custom Agents.
-- Invoke it: "Use the my-agent-name agent to ...".
-- Verify it only uses its allowed tools and its report matches the defined format.
-
-## VS Code Copilot variant (optional)
-
-Claude-format agents in `agents/` are the primary format. If an agent needs a Copilot-specific variant, VS Code's agent-plugins format reads `.agent.md` files from `com.github.copilot/agents/` in the plugin root — see the [VS Code agent plugins docs](https://code.visualstudio.com/docs/agent-customization/agent-plugins). Only add this if the Claude-format agent doesn't behave correctly in VS Code.
-
-## Submit
-
-Add a row to the agents table in [`plugins/pluralsight/README.md`](../plugins/pluralsight/README.md), then open a pull request.

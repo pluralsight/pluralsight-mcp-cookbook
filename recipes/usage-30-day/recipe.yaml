@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: usage-30-day
+title: See your team's 30-day Pluralsight usage
+summary: See what your team spent time on over 30 days (courses, labs, sandboxes, Skill IQs), which topics come up most, and how that compares to the prior 30.
+type: prompt
+level: starter
+roles:
+  - leader
+  - people-manager
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads your team's usage and skill analytics
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:08.388Z
+payload:
+  kind: prompt
+  file: prompt.md

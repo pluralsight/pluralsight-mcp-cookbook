@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/ai-applications
+- id: claude
+  label: Claude
+- id: claude-code
+  label: Claude Code
+- id: microsoft-365-copilot
+  label: Microsoft 365 Copilot
+- id: chatgpt
+  label: ChatGPT

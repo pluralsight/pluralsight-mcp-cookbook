@@ -8,13 +8,30 @@ Installing this plugin configures the MCP server automatically — see [installa
 
 ### MCP server tools
 
+Read-only tools:
+
 | Tool | What it does |
 | --- | --- |
-| `search_pluralsight_library` | Find courses, labs, learning paths, Skill IQ assessments, and practice exams by topic, with level and sort filters |
+| `search_pluralsight_library` | Find courses, labs, learning paths, Skill IQ assessments, and practice exams, with level and sort filters |
 | `query_pluralsight_content_index` | Semantic search over course clips and tutorial content, filtered to your licensed libraries |
-| `query_pluralsight_help_center_index` | Search official Help Center articles (account, billing, subscriptions, platform support) |
+| `query_pluralsight_clip_index` | Semantic search over video clips, with a short summary of each clip when one exists |
+| `query_pluralsight_help_center_index` | Search official Help Center articles (account, billing, platform) |
 | `get_user_content_activity` | Fetch your last 3 interactions across all Pluralsight content types |
+| `list_channels` | List your learning channels (learning paths) with their ids and your role in each |
+| `get_channel_details` | Get one channel's ordered content list, including titles and content types |
+| `analytics_explore` | Leaders: discover which team analytics queries exist and which filters and fields each supports |
+| `analytics_execute` | Leaders: run a team analytics query and get the rows back (capped at 200) |
+
+Tools that write:
+
+| Tool | What it does |
+| --- | --- |
+| `create_channel` | Create a learning path (channel) from content ids returned by search; leaders can turn on analytics |
+| `update_channel` | Change a channel's title or description, add content to the end of it, or (leaders) turn on analytics |
+| `assign_team_to_channel` | Leaders: give your team viewer access to a channel and email them instructions |
 | `submit_user_feedback` | Send structured feedback about the MCP server to Pluralsight |
+
+Leader tools return an error for people who don't manage a team. Tool names and behavior come from the server, so ask your assistant to list the server's tools if this list looks out of date.
 
 ### Skills
 
@@ -42,4 +59,4 @@ After installing, ask things like:
 - "/pluralsight:learning-plan become a Kubernetes administrator in 3 months"
 - "How do I cancel my Pluralsight subscription?"
 
-For a guided tour from simple prompts to full workflows, see the [examples](../../examples/README.md).
+For ready-to-run prompts and workflows, see the [recipes](../../recipes/README.md).

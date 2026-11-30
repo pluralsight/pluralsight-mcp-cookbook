@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>if (!location.pathname.endsWith('/')) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes | MCP Kitchen</title>
+<meta name="description" content="Ready-to-use prompts and skills for AI tools like Claude, ChatGPT and Microsoft 365 Copilot, from Pluralsight. Find one for your role and the tools you use, then copy or download it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recipes | MCP Kitchen">
+<meta property="og:description" content="Ready-to-use prompts and skills for AI tools like Claude, ChatGPT and Microsoft 365 Copilot, from Pluralsight. Find one for your role and the tools you use, then copy or download it.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../site.css">
+<style>
+  :root {
+    --ink: #17202e; --muted: #4b5a70; --border: #c2d1e2; --surface: #fff; --alt: #f4f7fa;
+    --brand: #3c28b1; --brand-hover: #2f1f91; --tint: #eeebff; --focus: #2f86f0; --input-border: #6b7a90;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--surface); line-height: 1.5;
+    font-family: 'PS TT Commons', 'Gotham SSm', system-ui, Arial, sans-serif; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 16px; display: flex; flex-direction: column; gap: 24px; }
+  h1 { margin: 0; font-size: 2.5rem; line-height: 1.1; }
+  .intro { margin: 8px 0 0; color: var(--muted); font-size: 1.125rem; max-width: 720px; }
+  .body { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  #filters { flex: 0 0 260px; max-width: 100%; }
+  #filters > summary { font-weight: 700; font-size: 1.125rem; cursor: pointer; padding: 8px 0; }
+  fieldset { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+  legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+  .check { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; }
+  .results { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: .875rem; font-weight: 700; }
+  .field.grow { flex: 1 1 260px; min-width: 0; }
+  input[type=search], select { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--input-border); border-radius: 6px; padding: 0 12px; min-height: 44px; }
+  #count { margin: 0; font-size: .875rem; color: var(--muted); }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .pills, .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--alt); color: var(--muted); }
+  .pill-type { background: var(--tint); color: var(--brand); border-radius: 999px; padding: 2px 10px; }
+  .tag { border: 1px solid var(--border); border-radius: 4px; padding: 0 8px; font-size: .75rem; color: var(--muted); }
+  .card h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
+  .card h3 a:hover { color: var(--brand); text-decoration: underline; }
+  .card p { margin: 0; font-size: .875rem; color: var(--muted); flex-grow: 1; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); padding-top: 16px; }
+  .btn { font: inherit; font-weight: 700; font-size: .875rem; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; text-decoration: none;
+    background: var(--surface); color: var(--brand); border: 1px solid var(--brand); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-hover); }
+  .link { font: inherit; font-weight: 700; font-size: .875rem; background: none; border: 0; color: var(--brand); cursor: pointer; padding: 0; min-height: 44px; }
+  .empty, #error { border: 1px solid var(--border); border-radius: 8px; padding: 48px 24px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); }
+  .empty h2, #error h2 { margin: 0; color: var(--ink); font-size: 1.25rem; }
+  .empty p, #error p { margin: 0; }
+  #status { position: fixed; right: 16px; bottom: 16px; z-index: 30; max-width: min(420px, calc(100% - 32px));
+    background: #17202e; color: #fff; border-radius: 8px; padding: 12px 16px; font-size: .875rem; box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #status.show { opacity: 1; }
+  #d-status:not(:empty) { position: sticky; bottom: 0; background: #17202e; color: #fff; border-radius: 8px; padding: 12px 16px; font-size: .875rem; }
+  dialog { border: 0; border-radius: 8px; padding: 0; width: 760px; max-width: calc(100% - 32px); max-height: 90vh; color: var(--ink); background: var(--surface); }
+  dialog::backdrop { background: rgba(23,32,46,.6); }
+  .d-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .d-head h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+  .d-body h3 { margin: 8px 0 0; font-size: 1.125rem; }
+  .d-body p, .d-body ol, .d-body ul { margin: 0; }
+  .d-body ol, .d-body ul { padding-left: 24px; display: flex; flex-direction: column; gap: 4px; }
+  textarea, pre { font: .875rem/1.6 ui-monospace, Menlo, monospace; color: var(--ink); background: var(--alt);
+    border: 1px solid var(--input-border); border-radius: 4px; padding: 12px; width: 100%; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  textarea { resize: vertical; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+  figcaption, .note { font-size: .875rem; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  @media (max-width: 759px) { h1 { font-size: 2rem; } #filters { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="brand">
+      <a href="../" class="brand__mark" aria-label="MCP Kitchen home">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 14l0-7M20 14l0-10M28 14l0-7" stroke="#7940FF" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="6" r="2.5" fill="#7940FF"/><circle cx="20" cy="3.5" r="2.5" fill="#7940FF"/><circle cx="28" cy="6" r="2.5" fill="#7940FF"/><rect x="3" y="14" width="34" height="5" rx="2.5" fill="#3C28B1"/><path d="M6 21h28v6a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9z" fill="#3C28B1"/><rect x="0" y="23" width="6" height="4" rx="2" fill="#3C28B1"/><rect x="34" y="23" width="6" height="4" rx="2" fill="#3C28B1"/><path d="M16 28l4 3 4-3" stroke="#F4F7FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </a>
+      <div class="brand__text">
+        <a href="../" class="brand__name">MCP Kitchen</a>
+        <a href="https://www.pluralsight.com" class="brand__by" target="_blank" rel="noopener noreferrer" aria-label="Pluralsight website">
+          <svg width="20" height="20" viewBox="0 0 1700 1700" aria-hidden="true"><circle cx="857" cy="855" r="792" fill="#FF1675"/><path fill="#FFFFFF" fill-rule="evenodd" d="M651 410L1420 855L651 1298ZM731 549V1160L1260 855Z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M477 506L1080 855L477 1202ZM557 645V1064L920 855Z"/></svg>
+          Pluralsight
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Primary" class="nav">
+      <a href="./" class="nav__link is-current" aria-current="page">Recipes</a>
+    </nav>
+    <a href="https://github.com/pluralsight/pluralsight-mcp-cookbook" class="github-link" aria-label="View on GitHub" target="_blank" rel="noopener noreferrer">
+      <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <div>
+    <h1>Recipes</h1>
+    <p class="intro">Ready-to-use prompts and skills for AI tools like Claude, ChatGPT and Microsoft 365 Copilot, from Pluralsight. Find one for your role and the tools you use, then copy or download it and run it.</p>
+  </div>
+
+  <p id="loading" role="status">Loading recipes…</p>
+
+  <div id="error" role="alert" hidden>
+    <h2>Couldn't load recipes</h2>
+    <p>Check your connection and try again.</p>
+    <button type="button" class="btn btn-primary" id="retry">Retry</button>
+  </div>
+
+  <div class="body" id="app" hidden>
+    <details id="filters" open>
+      <summary id="filters-summary">Filters</summary>
+      <button type="button" class="link" id="clear-all">Clear all</button>
+      <div id="groups"></div>
+    </details>
+
+    <div class="results">
+      <div class="controls">
+        <label class="field grow">Search recipes
+          <input type="search" id="q" placeholder="Title, description or prompt text" autocomplete="off">
+        </label>
+        <label class="field">Sort by
+          <select id="sort">
+            <option value="newest">Last updated (newest)</option>
+            <option value="oldest">Last updated (oldest)</option>
+            <option value="az">Title (A to Z)</option>
+            <option value="za">Title (Z to A)</option>
+          </select>
+        </label>
+      </div>
+      <p id="count" role="status" aria-live="polite"></p>
+      <div class="empty" id="empty" hidden>
+        <h2>No recipes match</h2>
+        <p id="empty-text"></p>
+        <button type="button" class="btn btn-primary" id="clear-empty">Clear filters</button>
+      </div>
+      <div id="grid"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 Pluralsight. MCP Kitchen.</span>
+  </div>
+</footer>
+
+<div id="status" role="status"></div>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+
+<script>
+const JSON_URL = new URL('../recipes.json', location.href);
+const GROUPS = [
+  { key: 'type', label: 'Recipe Type' }, { key: 'app', label: 'AI Application' }, { key: 'role', label: 'Role' },
+  { key: 'tool', label: 'Tool' }, { key: 'level', label: 'Skill Level' },
+];
+const $ = (s) => document.querySelector(s);
+const uniq = (xs) => [...new Set(xs)];
+
+let all = [];
+const state = { q: '', sort: 'newest', sel: Object.fromEntries(GROUPS.map((g) => [g.key, new Set()])) };
+
+// ---- helpers ---------------------------------------------------------------
+// Builds DOM with textContent only; recipe text is never parsed as HTML.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'onclick') n.onclick = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids);
+  return n;
+}
+const assetUrl = (path) => new URL(path.replace(/^\//, ''), JSON_URL).href;
+const formatBytes = (b) => b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1).replace(/\.0$/, '')} MB`;
+
+let statusTimer = 0;
+function say(msg) {
+  const s = dlg.open ? $('#d-status') : $('#status');
+  s.textContent = msg; s.classList.add('show');
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { s.classList.remove('show'); s.textContent = ''; }, 4000);
+}
+
+async function copyText(text, btn, note) {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
+    await navigator.clipboard.writeText(text);
+  } catch { return false; }
+  btn.textContent = 'Copied';
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.idle; }, 2000);
+  say(note || 'Copied.');
+  return true;
+}
+
+// Turns plain text into paragraphs and numbered lists (all the recipe text uses).
+function paragraphs(text) {
+  const out = []; let para = [], list = null;
+  const endPara = () => { if (para.length) out.push(el('p', { text: para.join(' ') })); para = []; };
+  const endList = () => { if (list) out.push(list); list = null; };
+  for (const line of text.split('\n')) {
+    const m = line.match(/^\d+\.\s+(.*)$/);
+    if (m) { endPara(); list = list || el('ol'); list.append(el('li', { text: m[1] })); }
+    else if (line.trim()) { endList(); para.push(line.trim()); }
+    else { endPara(); endList(); }
+  }
+  endPara(); endList();
+  return out;
+}
+
+// ---- data ------------------------------------------------------------------
+async function load() {
+  const res = await fetch(JSON_URL);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return (await res.json()).recipes;
+}
+
+// ---- filtering -------------------------------------------------------------
+function valuesOf(r, key) {
+  switch (key) {
+    case 'type': return [r.type.label];
+    case 'app': return uniq(r.aiApplications.map((a) => a.label));
+    case 'role': return uniq(r.roles.map((x) => x.label));
+    case 'tool': return uniq(r.connectors.map((c) => c.shortLabel));
+    case 'level': return [r.level.label];
+  }
+}
+
+function buildGroups(list) {
+  const order = new Map(list.map((r) => [r.level.label, r.level.order]));
+  const out = [];
+  for (const g of GROUPS) {
+    const values = uniq(list.flatMap((r) => valuesOf(r, g.key)));
+    values.sort(g.key === 'level' ? (a, b) => order.get(a) - order.get(b) : (a, b) => a.localeCompare(b));
+    if (values.length >= 2) out.push({ ...g, values });
+  }
+  return out;
+}
+
+function matches(r, s) {
+  const needle = s.q.trim().toLowerCase();
+  return GROUPS.every((g) => !s.sel[g.key].size || valuesOf(r, g.key).some((v) => s.sel[g.key].has(v)))
+    && (!needle || `${r.title} ${r.summary} ${r.payload.promptText || ''}`.toLowerCase().includes(needle));
+}
+
+function sorted(list, sort) {
+  const out = [...list];
+  if (sort === 'az') return out.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === 'za') return out.sort((a, b) => b.title.localeCompare(a.title));
+  return out.sort((a, b) => (sort === 'oldest' ? 1 : -1) * a.updated.localeCompare(b.updated));
+}
+
+// ---- rendering -------------------------------------------------------------
+function actionButton(r) {
+  const p = r.payload;
+  if (p.kind === 'prompt') {
+    const btn = el('button', { type: 'button', class: 'btn btn-primary', 'data-idle': 'Copy prompt', text: 'Copy prompt' });
+    btn.onclick = async () => {
+      const note = p.variables.length ? 'Replace the [bracketed] values before you run it.' : undefined;
+      if (!(await copyText(p.promptText, btn, note))) openRecipe(r.id, { selectPrompt: true });
+    };
+    return btn;
+  }
+  return el('a', {
+    class: 'btn btn-primary', href: assetUrl(p.file.url), download: p.file.fileName,
+    text: `Download (${formatBytes(p.file.bytes)})`,
+    onclick: () => say(`Downloaded ${p.file.fileName}. The install command is in the recipe.`),
+  });
+}
+
+function card(r) {
+  return el('article', { class: 'card' },
+    el('div', { class: 'pills' }, el('span', { class: 'pill pill-type', text: r.type.label }),
+      ...valuesOf(r, 'app').map((a) => el('span', { class: 'pill', text: a }))),
+    el('h3', {}, el('a', { href: '#' + r.id, text: r.title })),
+    el('p', { text: r.summary }),
+    el('div', { class: 'tags' }, ...valuesOf(r, 'tool').map((t) => el('span', { class: 'tag', text: t }))),
+    el('div', { class: 'foot' }, actionButton(r), el('a', { class: 'link', href: '#' + r.id, text: 'View recipe' })));
+}
+
+function renderGrid(list) { $('#grid').replaceChildren(...list.map(card)); }
+
+function update() {
+  const list = sorted(all.filter((r) => matches(r, state)), state.sort);
+  renderGrid(list);
+  $('#count').textContent = list.length === 1 ? '1 recipe' : `${list.length} recipes`;
+  $('#empty').hidden = list.length > 0;
+  $('#empty-text').textContent = state.q.trim()
+    ? `Nothing matches “${state.q.trim()}” with the filters you picked. Try fewer filters or a different search.`
+    : 'Nothing matches the filters you picked. Try removing one.';
+  const n = GROUPS.reduce((t, g) => t + state.sel[g.key].size, 0);
+  $('#filters-summary').textContent = n ? `Filters (${n})` : 'Filters';
+}
+
+function clearFilters() {
+  for (const g of GROUPS) state.sel[g.key].clear();
+  state.q = ''; $('#q').value = '';
+  document.querySelectorAll('#groups input').forEach((i) => { i.checked = false; });
+  update();
+  $('#q').focus();
+}
+
+function buildFilters() {
+  $('#groups').replaceChildren(...buildGroups(all).map((g) => el('fieldset', {}, el('legend', { text: g.label }),
+    ...g.values.map((v) => {
+      const box = el('input', { type: 'checkbox', value: v });
+      box.onchange = () => { state.sel[g.key][box.checked ? 'add' : 'delete'](v); update(); };
+      return el('label', { class: 'check' }, box, v);
+    }))));
+}
+
+// ---- detail dialog + deep link --------------------------------------------
+const dlg = $('#detail');
+let shownId = null;
+let pushed = false; // true once a #id entry was added after page load
+
+function section(title, ...kids) { return [el('h3', { text: title }), ...kids]; }
+
+function detail(r) {
+  const p = r.payload;
+  const parts = [
+    el('div', { class: 'd-head' },
+      el('div', {}, el('h2', { id: 'detail-title', text: r.title }),
+        el('div', { class: 'pills' }, el('span', { class: 'pill pill-type', text: r.type.label }), el('span', { class: 'pill', text: r.level.label }),
+          ...valuesOf(r, 'app').map((a) => el('span', { class: 'pill', text: a })))),
+      el('button', { type: 'button', class: 'btn', text: 'Close', onclick: () => dlg.close() })),
+    el('p', { text: r.summary }),
+    ...section('What it does', ...paragraphs(r.whatItDoes)),
+    ...section('How to run it', ...paragraphs(r.howToRun)),
+  ];
+  if (p.kind === 'prompt') {
+    const ta = el('textarea', { id: 'prompt-text', readonly: true, rows: 8, 'aria-label': 'Prompt text' });
+    ta.value = p.promptText;
+    const btn = el('button', { type: 'button', class: 'btn btn-primary', 'data-idle': 'Copy prompt', text: 'Copy prompt' });
+    btn.onclick = async () => {
+      const note = p.variables.length ? 'Replace the [bracketed] values before you run it.' : undefined;
+      if (!(await copyText(p.promptText, btn, note))) { ta.focus(); ta.select(); }
+    };
+    parts.push(...section('Prompt', ta, el('div', { class: 'row' }, btn)));
+  } else {
+    const pre = el('pre', { text: p.installCommand || '' });
+    const btn = el('button', { type: 'button', class: 'btn', 'data-idle': 'Copy install command', text: 'Copy install command' });
+    btn.onclick = async () => {
+      if (!(await copyText(p.installCommand, btn, 'Paste it in your terminal to install the skill.'))) {
+        const range = document.createRange(); range.selectNodeContents(pre);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      }
+    };
+    parts.push(...section('Download', el('p', { text: `${p.file.fileName} · version ${p.version} · ${formatBytes(p.file.bytes)}` }),
+      el('div', { class: 'row' }, actionButton(r))));
+    if (p.installCommand) parts.push(...section('Install', pre, el('div', { class: 'row' }, btn)));
+  }
+  const images = r.gallery.filter((g) => g.kind === 'image');
+  if (images.length) parts.push(...section('Example', ...images.map((g) =>
+    el('figure', {}, el('img', { src: assetUrl(g.url), alt: g.alt, loading: 'lazy' }), g.caption ? el('figcaption', { text: g.caption }) : ''))));
+  if (r.connectors.length) parts.push(...section('Connectors', el('ul', {}, ...r.connectors.map((c) =>
+    el('li', { text: `${c.label} (${c.access.label}, ${c.required ? 'required' : 'optional'}): ${c.purpose}` })))));
+  const models = [r.models.recommended.map((m) => m.label).join(', '), r.models.note].filter(Boolean).join('. ');
+  if (models) parts.push(...section('Recommended model', el('p', { text: models })));
+  parts.push(el('p', { id: 'd-status', role: 'status' }));
+  return el('div', { class: 'd-body' }, ...parts);
+}
+
+function openRecipe(id, opts = {}) {
+  const r = all.find((x) => x.id === id);
+  if (!r) return;
+  shownId = id;
+  dlg.replaceChildren(detail(r));
+  if (!dlg.open) dlg.showModal();
+  if (location.hash.slice(1) !== id) location.hash = id;
+  if (opts.selectPrompt) { const ta = $('#prompt-text'); if (ta) { ta.focus(); ta.select(); } }
+}
+
+function syncFromHash() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* a malformed link just opens nothing */ }
+  if (id && all.some((r) => r.id === id)) { if (!(dlg.open && shownId === id)) openRecipe(id); }
+  else if (dlg.open) dlg.close();
+}
+
+dlg.addEventListener('close', () => {
+  shownId = null;
+  if (!location.hash) return;
+  if (pushed) { pushed = false; history.back(); }
+  else history.replaceState(null, '', location.pathname + location.search);
+});
+window.addEventListener('hashchange', () => { if (location.hash) pushed = true; syncFromHash(); });
+
+// ---- start -----------------------------------------------------------------
+async function start() {
+  $('#error').hidden = true; $('#loading').hidden = false;
+  try { all = await load(); } catch (e) {
+    console.warn('recipes.json failed to load', e);
+    $('#loading').hidden = true; $('#error').hidden = false; return;
+  }
+  $('#loading').hidden = true; $('#app').hidden = false;
+  $('#filters').open = !matchMedia('(max-width: 759px)').matches;
+  buildFilters(); update(); syncFromHash();
+}
+
+$('#q').oninput = (e) => { state.q = e.target.value; update(); };
+$('#sort').onchange = (e) => { state.sort = e.target.value; update(); };
+$('#clear-all').onclick = clearFilters;
+$('#clear-empty').onclick = clearFilters;
+$('#retry').onclick = start;
+start();
+</script>
+</body>
+</html>

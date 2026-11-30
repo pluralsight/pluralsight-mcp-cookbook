@@ -1,0 +1,1 @@
+Based on what we've worked through in this chat, what two or three concepts am I shakiest on? Find a Pluralsight clip or course for each. Only recommend content returned by the Pluralsight tools, and link every item.

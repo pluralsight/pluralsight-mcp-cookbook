@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: team-learning-path
+title: Build a four-week learning path and assign it to your team
+summary: Build a beginner-to-intermediate path on any topic, review the list, then create it and assign it to your team without emailing them.
+type: prompt
+level: intermediate
+roles:
+  - people-manager
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-and-write
+    purpose: Creates the channel and assigns it to your team
+    required: true
+  - id: jira-mcp
+    access: read-only
+    purpose: "Optional: recent Jira work, so the path fits the team's projects"
+    required: false
+  - id: github-mcp
+    access: read-only
+    purpose: "Optional: recent GitHub work, so the path fits the team's projects"
+    required: false
+  - id: gitlab-mcp
+    access: read-only
+    purpose: "Optional: recent GitLab work, so the path fits the team's projects"
+    required: false
+  - id: salesforce-mcp
+    access: read-only
+    purpose: "Optional: recent Salesforce work, so the path fits the team's projects"
+    required: false
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:00.495Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - TOPIC
+gallery:
+  - kind: image
+    file: media/team-learning-path.png
+    alt: Screenshot of an AI assistant answering the "Build a four-week learning path and assign it to your team" prompt using Pluralsight AI MCP results
+    caption: Real output from a test run. Your results will differ.

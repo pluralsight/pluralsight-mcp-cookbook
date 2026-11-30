@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/ai-models
+- id: claude-opus
+  label: Claude Opus
+  vendor: Anthropic
+  summary: Anthropic's most capable model for multi-step work across tools.

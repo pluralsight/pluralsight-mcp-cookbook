@@ -69,7 +69,7 @@ Any client supporting streamable HTTP transport can connect to `https://mcp.plur
 
 ## Troubleshooting
 
-- **Authentication errors**: run the [check-recent-activity example](../examples/01-getting-started/check-recent-activity.md) — it's the quickest end-to-end auth test. Re-authenticate via your client's MCP management UI (`/mcp` in Claude Code).
+- **Authentication errors**: run the [learning-history-next recipe](../recipes/learning-history-next/prompt.md) — it's the quickest end-to-end auth test. Re-authenticate via your client's MCP management UI (`/mcp` in Claude Code).
 - **Skills not appearing** (Claude Code): run `/reload-plugins`, then check `/help` → Custom commands.
 - **Plugin errors** (Claude Code): check the `/plugin` manager's Errors tab.
-- **Something else**: use the [send-feedback example](../examples/01-getting-started/send-feedback.md) to report it to the Pluralsight team.
+- **Something else**: ask your assistant to "send feedback about the Pluralsight MCP server" to report it to the Pluralsight team.

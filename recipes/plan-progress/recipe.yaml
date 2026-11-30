@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: plan-progress
+title: Check who has started the plan you assigned
+summary: For the courses in one of your channels, see each person's progress and who has not started.
+type: prompt
+level: starter
+roles:
+  - people-manager
+  - leader
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads channel progress by person
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:06.301Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - CHANNEL NAME

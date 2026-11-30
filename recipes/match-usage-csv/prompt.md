@@ -1,0 +1,1 @@
+Here's a CSV of [TOOL] usage by work email (attached). Match it to my team's Pluralsight course activity for the last 90 days. Compare usage for people who finished [COURSE OR CHANNEL] against people who didn't. Tell me how many people are in each group, and don't claim the learning caused the difference.

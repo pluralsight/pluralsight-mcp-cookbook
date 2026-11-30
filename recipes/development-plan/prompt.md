@@ -1,0 +1,1 @@
+Use Pluralsight to help me prepare a development plan for [NAME OR EMAIL]. Show me what they've learned in the last 9 months, which Skill IQs they've passed, and recommend Pluralsight content that supports these goals: [YOUR GOALS]. Only recommend content returned by the Pluralsight tools, and link every item.

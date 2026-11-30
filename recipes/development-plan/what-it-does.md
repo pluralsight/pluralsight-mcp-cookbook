@@ -1,0 +1,1 @@
+Builds a development plan for one person from their recent learning and Skill IQ results. Channels are currently assigned to teams, not individuals, so share the recommendations with the person directly.

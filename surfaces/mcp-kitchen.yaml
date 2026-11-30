@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema/surface.schema.json
+id: mcp-kitchen
+label: MCP Kitchen
+status: live
+audience: Public, no sign-in
+intent: "Public recipe library: search, filter, copy or download recipes that use the Pluralsight MCP."
+rules:
+  filters:
+    - featured
+    - recipe-types
+    - ai-applications
+    - roles
+    - connectors
+    - levels

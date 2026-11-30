@@ -5,14 +5,14 @@
     "url": "https://www.pluralsight.com"
   },
   "metadata": {
-    "description": "Skills, agents, and prompt examples for the Pluralsight MCP Server"
+    "description": "Skills, agents, and recipes for the Pluralsight MCP Server"
   },
   "plugins": [
     {
       "name": "pluralsight",
       "source": "./plugins/pluralsight",
       "description": "Connects to the Pluralsight MCP Server and adds skills and agents for searching the library, building learning plans, and getting platform support",
-      "version": "0.2.0",
+      "version": "1.0.0",
       "author": {
         "name": "Pluralsight"
       }

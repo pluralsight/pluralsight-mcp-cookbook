@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: study-reminders
+title: Schedule reminders for your study channel
+summary: Get a reminder with a link twice a week for the next item in your Pluralsight study channel. Needs an assistant that can schedule tasks.
+type: prompt
+level: intermediate
+roles:
+  - learner
+aiApplications:
+  - claude
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads the next item in your channel
+    required: true
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:09.676Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - TOPIC

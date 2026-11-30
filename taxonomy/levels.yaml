@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema/taxonomy.schema.json#/$defs/levels
+- id: starter
+  label: Starter
+  order: 1
+- id: intermediate
+  label: Intermediate
+  order: 2
+- id: advanced
+  label: Advanced
+  order: 3

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schema/recipe.schema.json
+id: match-usage-csv
+title: Match your own tool usage data to Pluralsight activity
+summary: Match a CSV of tool usage by work email to team course activity, compare finishers with non-finishers, and avoid claiming cause.
+type: prompt
+level: advanced
+roles:
+  - leader
+aiApplications:
+  - claude
+  - microsoft-365-copilot
+  - chatgpt
+models:
+  recommended:
+    - claude-opus
+connectors:
+  - id: pluralsight-ai-mcp
+    access: read-only
+    purpose: Reads your team's course activity
+    required: true
+  - id: jira-mcp
+    access: read-only
+    purpose: "Optional: pulls Jira activity by work email instead of a CSV"
+    required: false
+  - id: github-mcp
+    access: read-only
+    purpose: "Optional: pulls GitHub activity by work email instead of a CSV"
+    required: false
+  - id: gitlab-mcp
+    access: read-only
+    purpose: "Optional: pulls GitLab activity by work email instead of a CSV"
+    required: false
+  - id: salesforce-mcp
+    access: read-only
+    purpose: "Optional: pulls Salesforce activity by work email instead of a CSV"
+    required: false
+destinations:
+  - mcp-kitchen
+lastVerified: 2026-11-16
+updated: 2026-11-17T04:56:05.655Z
+payload:
+  kind: prompt
+  file: prompt.md
+  variables:
+    - TOOL
+    - COURSE OR CHANNEL
