@@ -31,7 +31,7 @@ jobs:
       - run: npm ci
       # Checks the recipes, taxonomy and code, and builds dist/ as part of it.
       - run: npm run validate
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
