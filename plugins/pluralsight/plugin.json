@@ -17,7 +17,7 @@
         "developerName": "Pluralsight",
         "shortDescription": "Learn with Pluralsight in chat",
         "longDescription": "Pluralsight AI MCP brings Pluralsight's expert-built courses, micro-learning clips, hands-on labs, skill assessments, and analytics directly into the AI tools your teams already use every day. Instead of leaving their work to search the open web, learners get vetted, relevant answers the moment they need them.\n\nFor learners:\n- Find the right course, clip, or lab with semantic search, without leaving your workspace\n- Get unstuck with clips matched to the project you're working on\n- Generate a personalized study guide from a single prompt and save it as a channel\n- Pick up where you left off with your recent Pluralsight activity\n- Search Pluralsight Help Center articles\n\nFor leaders:\n- Build learning plans from chat prompts, using your workspace context, and assign them to your team as channels\n- Turn PR defects and recurring issues into targeted learning\n- Check team progress, completion, and Skill IQ results on demand\n- Run ROI analysis to connect learning to business outcomes\n- Onboard new hires and manage their progress in one place\n\nPluralsight AI MCP is secure by design – every tool call is a private search query authenticated through your enterprise SSO. Pluralsight never ingests or stores your source code and access mirrors existing Pluralsight permissions.\n\nIncluded at no additional cost with eligible Pluralsight Enterprise, Teams, and Solutions plans.",
-        "category": "Education",
+        "category": "Education & Research",
         "capabilities": ["Read", "Write"],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
