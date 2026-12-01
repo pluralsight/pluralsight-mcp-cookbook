@@ -98,3 +98,6 @@ The fastest way to reach the team building the MCP server is through the server 
 ## License
 
 [MIT](LICENSE)
+
+## Privacy Policy
+[Pluralsight Privacy Policy](https://legal.pluralsight.com/policies?name=privacy-notice)
