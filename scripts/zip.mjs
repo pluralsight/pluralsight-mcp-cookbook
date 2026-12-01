@@ -2,6 +2,7 @@
  * Zips a folder into a Buffer with no dependencies. The output is the same bytes every time
  * (fixed timestamp, sorted entries), so a rebuild with no changes gives an identical download.
  * Every entry sits inside `<rootName>/`, so unzipping into ~/.claude/skills/ creates that folder.
+ * An empty `rootName` puts the entries at the top level of the archive.
  */
 import { Buffer } from 'node:buffer';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -34,7 +35,7 @@ export function zipDirectory(dir, rootName) {
   for (const { abs, name } of listFiles(dir)) {
     const data = readFileSync(abs);
     const packed = deflateRawSync(data);
-    const entryName = Buffer.from(`${rootName}/${name}`);
+    const entryName = Buffer.from(rootName ? `${rootName}/${name}` : name);
     const crc = crc32(data);
     const mode = statSync(abs).mode & 0o111 ? 0o755 : 0o644;
 

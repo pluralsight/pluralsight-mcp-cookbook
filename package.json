@@ -11,7 +11,8 @@
     "lint": "eslint scripts",
     "validate": "npm run lint && node scripts/validate.mjs && npm run build && node scripts/check-site.mjs",
     "new-recipe": "node scripts/new-recipe.mjs",
-    "build": "node scripts/build-json.mjs"
+    "build": "node scripts/build-json.mjs",
+    "package-plugin": "node scripts/package-plugin.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
