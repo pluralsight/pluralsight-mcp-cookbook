@@ -3,7 +3,20 @@
   "mcpServers": {
     "pluralsight": {
       "type": "streamable-http",
-      "url": "https://mcp.pluralsight.com/mcp"
+      "url": "https://mcp.pluralsight.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://mcp.pluralsight.com/authorize",
+            "tokenUrl": "https://mcp.pluralsight.com/token",
+            "registrationUrl": "https://mcp.pluralsight.com/register"
+          }
+        }
+      }
     }
   }
 }
