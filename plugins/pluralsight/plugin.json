@@ -1,0 +1,84 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pluralsight",
+  "version": "1.0.0",
+  "description": "Pluralsight MCP Server integration: search the learning library, build personalized learning plans, and get Pluralsight platform support",
+  "author": {
+    "name": "Pluralsight"
+  },
+  "homepage": "https://www.pluralsight.com",
+  "repository": "https://github.com/pluralsight/pluralsight-mcp-cookbook",
+  "license": "MIT",
+  "keywords": ["pluralsight", "learning", "mcp", "courses", "skills"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Pluralsight",
+        "developerName": "Pluralsight",
+        "shortDescription": "Learn with Pluralsight in chat",
+        "longDescription": "Pluralsight AI MCP brings Pluralsight's expert-built courses, micro-learning clips, hands-on labs, skill assessments, and analytics directly into the AI tools your teams already use every day. Instead of leaving their work to search the open web, learners get vetted, relevant answers the moment they need them.\n\nFor learners:\n- Find the right course, clip, or lab with semantic search, without leaving your workspace\n- Get unstuck with clips matched to the project you're working on\n- Generate a personalized study guide from a single prompt and save it as a channel\n- Pick up where you left off with your recent Pluralsight activity\n- Search Pluralsight Help Center articles\n\nFor leaders:\n- Build learning plans from chat prompts, using your workspace context, and assign them to your team as channels\n- Turn PR defects and recurring issues into targeted learning\n- Check team progress, completion, and Skill IQ results on demand\n- Run ROI analysis to connect learning to business outcomes\n- Onboard new hires and manage their progress in one place\n\nPluralsight AI MCP is secure by design – every tool call is a private search query authenticated through your enterprise SSO. Pluralsight never ingests or stores your source code and access mirrors existing Pluralsight permissions.",
+        "category": "Education & Research",
+        "capabilities": ["Read", "Write"],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "websiteURL": "https://www.pluralsight.com",
+        "supportURL": "https://pluralsight.github.io/pluralsight-mcp-cookbook/",
+        "privacyPolicyURL": "https://github.com/pluralsight/pluralsight-mcp-cookbook/#privacy-policy",
+        "termsOfServiceURL": "https://legal.pluralsight.com"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Searches the Pluralsight library for a course at a given level.",
+              "prompt": "Find me an intermediate course on Terraform.",
+              "tools_triggered": "search_pluralsight_library",
+              "expected_behavior": "Returns a short list of intermediate Terraform courses from the Pluralsight library, with titles and links."
+            },
+            {
+              "description": "Finds a short tutorial clip that matches a specific problem.",
+              "prompt": "Find me some beginner AWS clips content on Pluralsight",
+              "tools_triggered": "query_pluralsight_clip_index",
+              "expected_behavior": "Returns relevant clips about Kubernetes readiness probes, each with a short summary and a link."
+            },
+            {
+              "description": "Builds a study guide from library content and saves it as a channel.",
+              "prompt": "Create a study guide for the AWS Solutions Architect Associate exam and save it as a Pluralsight channel.",
+              "tools_triggered": "search_pluralsight_library, create_channel",
+              "expected_behavior": "Searches the library for relevant content, ask clarification questions pertaining to the channel, and creates a channel with an ordered list of that content."
+            },
+            {
+              "description": "Shows the user's recent learning activity.",
+              "prompt": "What have I been learning on Pluralsight recently?",
+              "tools_triggered": "get_user_content_activity",
+              "expected_behavior": "Summarizes the user's most recent Pluralsight interactions, such as courses, labs, or clips, and suggests a way to continue."
+            },
+            {
+              "description": "Answers an account question from the Help Center.",
+              "prompt": "How do I change the billing email on my Pluralsight account?",
+              "tools_triggered": "query_pluralsight_help_center_index",
+              "expected_behavior": "Answers with the steps from the official Help Center article and links to the article."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated general question that needs no Pluralsight tool.",
+              "prompt": "What is the weather in Seattle today?"
+            },
+            {
+              "description": "General coding request that is not a search for learning content.",
+              "prompt": "Write a Python function that reverses a linked list."
+            },
+            {
+              "description": "Request for content from a competing learning platform.",
+              "prompt": "Find me a Terraform course on Udemy."
+            }
+          ]
+        },
+        "demo_recording_url": "https://view.highspot.com/viewer/cd5bb63cd2c53bc432e518a222dd080b?iid=6ac3ddef5ed6a855027d2ba8",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      }
+    }
+  }
+}
