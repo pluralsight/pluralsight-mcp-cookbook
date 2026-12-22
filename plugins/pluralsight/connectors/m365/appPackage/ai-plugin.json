@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Pluralsight AI MCP",
+  "namespace": "pluralsight",
+  "description_for_human": "Expert-vetted Pluralsight learning and skills data in Microsoft 365 Copilot.",
+  "description_for_model": "Pluralsight tools: search the library, video clips and Help Center; show a user's recent learning activity; list and view learning channels; create and update learning paths; for team leaders, run team analytics queries and assign a channel to a team; submit feedback.",
+  "contact_email": "mcp-support@pluralsight.com",
+  "legal_info_url": "https://legal.pluralsight.com/",
+  "privacy_policy_url": "https://www.pluralsight.com/privacy",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "REPLACE_WITH_AUTH_CONFIG_ID"
+      },
+      "run_for_functions": [
+        "*"
+      ],
+      "spec": {
+        "url": "https://mcp.pluralsight.com/mcp"
+      }
+    }
+  ]
+}

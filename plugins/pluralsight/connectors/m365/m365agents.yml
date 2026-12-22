@@ -1,0 +1,3 @@
+# Minimal project file that `wiqd plugin validate --mode source` requires; no provisioning steps yet.
+version: v1.9
+environmentFolderPath: ./env
